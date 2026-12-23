@@ -136,7 +136,7 @@ export const designFiles: DesignFile[] = [
       { label: 'Ground', value: 'Near-black · deep navy' },
       { label: 'Mark', value: 'Single geometric facet' },
       { label: 'Wordmark', value: 'Wide letterspacing, serif' },
-      { label: 'Applied on', value: 'moncatu.com' },
+      { label: 'Applied on', value: 'Moncatu online store' },
     ],
     frameBg: '#0E1524',
     soloAspect: '16 / 9',

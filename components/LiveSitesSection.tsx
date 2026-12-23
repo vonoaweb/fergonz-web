@@ -5,16 +5,22 @@ import ImageWithFallback from './ImageWithFallback';
 import { sites, Site } from '@/lib/sitesData';
 
 function SiteCard({ site, index }: { site: Site; index: number }) {
+  const Card = (site.url ? motion.a : motion.div) as typeof motion.a;
+  const link = site.url
+    ? { href: site.url, target: '_blank', rel: 'noopener noreferrer' }
+    : {};
+  const hover = site.url
+    ? 'group hover:border-cyan-500/50 dark:hover:border-cyan-400/50 hover:bg-white dark:hover:bg-white/10 hover:shadow-[0_0_30px_rgba(6,182,212,0.25)]'
+    : '';
+
   return (
-    <motion.a
-      href={site.url}
-      target="_blank"
-      rel="noopener noreferrer"
+    <Card
+      {...link}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.5, delay: (index % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className="group flex flex-col border border-gray-200 dark:border-white/10 bg-white/80 dark:bg-white/5 backdrop-blur-md rounded-lg overflow-hidden shadow-sm dark:shadow-none transition-all duration-500 hover:border-cyan-500/50 dark:hover:border-cyan-400/50 hover:bg-white dark:hover:bg-white/10 hover:shadow-[0_0_30px_rgba(6,182,212,0.25)]"
+      className={`flex flex-col border border-gray-200 dark:border-white/10 bg-white/80 dark:bg-white/5 backdrop-blur-md rounded-lg overflow-hidden shadow-sm dark:shadow-none transition-all duration-500 ${hover}`}
     >
       <div className="relative w-full aspect-[16/10] overflow-hidden bg-gray-100 dark:bg-white/5">
         <ImageWithFallback
@@ -24,14 +30,16 @@ function SiteCard({ site, index }: { site: Site; index: number }) {
           className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
           sizes="(min-width: 1280px) 380px, (min-width: 768px) 45vw, 90vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-          <span className="text-white text-sm font-mono uppercase tracking-widest flex items-center gap-2">
-            Visit site
-            <svg className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 17L17 7m0 0H9m8 0v8" />
-            </svg>
-          </span>
-        </div>
+        {site.url && (
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+            <span className="text-white text-sm font-mono uppercase tracking-widest flex items-center gap-2">
+              Visit site
+              <svg className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 17L17 7m0 0H9m8 0v8" />
+              </svg>
+            </span>
+          </div>
+        )}
       </div>
 
       <div className="flex-1 flex flex-col p-5">
@@ -55,10 +63,11 @@ function SiteCard({ site, index }: { site: Site; index: number }) {
           ))}
         </div>
         <span className="mt-4 text-[11px] font-mono lowercase tracking-wide text-gray-400 dark:text-white/30 group-hover:text-cyan-500 dark:group-hover:text-cyan-400 transition-colors truncate">
-          {site.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+          {/* The blank keeps the row height, so the tags line up with the other cards. */}
+          {site.url?.replace(/^https?:\/\//, '').replace(/\/$/, '') ?? '\u00a0'}
         </span>
       </div>
-    </motion.a>
+    </Card>
   );
 }
 
@@ -94,12 +103,12 @@ export default function LiveSitesSection() {
             >
               VonoaWeb
             </a>
-            . Every card below opens the real, live site.
+            . Every card with a web address opens the real, live site.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
             {sites.map((site, index) => (
-              <SiteCard key={site.url} site={site} index={index} />
+              <SiteCard key={site.name} site={site} index={index} />
             ))}
           </div>
         </motion.div>
