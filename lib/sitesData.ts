@@ -1,6 +1,7 @@
 export interface Site {
   name: string;
-  url: string;
+  /** Left out when the site is no longer online: the card stays, without a link. */
+  url?: string;
   /** Short eyebrow shown above the name. */
   category: string;
   description: string;
@@ -43,7 +44,6 @@ export const sites: Site[] = [
   },
   {
     name: 'Moncatu',
-    url: 'https://moncatu.com/',
     category: 'E-commerce · Jewelry',
     description:
       'Handmade .925 silver jewelry store. Dark editorial art direction, guided WhatsApp shopping and a headless storefront wired to a Medusa backend with Mercado Pago checkout.',
@@ -97,7 +97,6 @@ export const sites: Site[] = [
   },
   {
     name: 'Fundación BDW',
-    url: 'https://fundacionbdw.org/',
     category: 'Non-profit · Wellbeing',
     description:
       'BreatheDance foundation: movement, breathing and emotional health. A warm, human visual identity carrying the mission, the BD Kids programme and a physical agenda sold from the site.',
