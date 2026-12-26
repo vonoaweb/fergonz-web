@@ -317,7 +317,6 @@ export const projects: Project[] = [
     images: [
       '/images/dr_pagina.png',
     ],
-    link: 'https://cirugiagdl.mx/',
     size: 'small',
     tags: ['WordPress', 'Healthcare', 'SEO', 'Responsive'],
     problem:
