@@ -1,11 +1,17 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { certificationsData, type Certification } from '@/lib/certificationsData';
 import { ExternalLink } from 'lucide-react';
+import ShowMoreButton from './ShowMoreButton';
+
+/** Certifications shown before the "Show all" button. */
+const FEATURED = 4;
 
 export default function CertificationsSection() {
+  const [expanded, setExpanded] = useState(false);
+
   return (
     <section id="certifications" className="relative bg-transparent dark:bg-transparent backdrop-blur-sm py-16 sm:py-20 md:py-24 z-10">
       <div className="container mx-auto px-6 md:px-12 lg:px-16 relative z-10">
@@ -25,23 +31,42 @@ export default function CertificationsSection() {
 
           <div className="grid md:grid-cols-2 gap-6 md:gap-8">
             {certificationsData.map((cert, index) => (
-              <CertificationCard key={index} certification={cert} index={index} />
+              <CertificationCard
+                key={index}
+                certification={cert}
+                index={index}
+                hidden={!expanded && index >= FEATURED}
+              />
             ))}
           </div>
+          <ShowMoreButton
+            expanded={expanded}
+            onToggle={() => setExpanded((v) => !v)}
+            more={`Show all ${certificationsData.length} certifications`}
+            sectionId="certifications"
+          />
         </motion.div>
       </div>
     </section>
   );
 }
 
-function CertificationCard({ certification, index }: { certification: Certification; index: number }) {
+function CertificationCard({
+  certification,
+  index,
+  hidden,
+}: {
+  certification: Certification;
+  index: number;
+  hidden: boolean;
+}) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className="border border-gray-200 dark:border-white/10 bg-white/80 dark:bg-white/5 backdrop-blur-md md:hover:border-cyan-400/50 dark:md:hover:border-cyan-400/50 md:hover:bg-white dark:md:hover:bg-white/10 md:hover:shadow-[0_0_20px_rgba(6,182,212,0.2)] transition-all duration-500 p-6 sm:p-7 md:p-8 md:hover:scale-[1.02] group rounded-lg shadow-sm dark:shadow-none"
+      className={`${hidden ? 'hidden' : ''} border border-gray-200 dark:border-white/10 bg-white/80 dark:bg-white/5 backdrop-blur-md md:hover:border-cyan-400/50 dark:md:hover:border-cyan-400/50 md:hover:bg-white dark:md:hover:bg-white/10 md:hover:shadow-[0_0_20px_rgba(6,182,212,0.2)] transition-all duration-500 p-6 sm:p-7 md:p-8 md:hover:scale-[1.02] group rounded-lg shadow-sm dark:shadow-none`}
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between mb-4">
         <div className="flex-1">

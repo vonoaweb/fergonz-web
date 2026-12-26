@@ -1,16 +1,17 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { Fragment, useState } from 'react';
 import { motion } from 'framer-motion';
 import BentoGrid from '@/components/BentoGrid';
 import ProjectCard from '@/components/ProjectCard';
+import ShowMoreButton from '@/components/ShowMoreButton';
 import ProjectModal from '@/components/ProjectModal';
 import GlassSphere from '@/components/GlassSphere';
 import LiquidEtherBackground from '@/components/LiquidEtherBackground';
 import BlurText from '@/components/BlurText';
 import ImpactSection from '@/components/ImpactSection';
 import { useProjectModal } from '@/lib/useProjectModal';
-import { projects } from '@/lib/projectsData';
+import { projects, FEATURED_COUNT, AMAZON_AFTER_ID } from '@/lib/projectsData';
 import CertificationsSection from '@/components/CertificationsSection';
 import EducationSection from '@/components/EducationSection';
 import AmazonProject from '@/components/AmazonProject';
@@ -93,6 +94,7 @@ export default function Home() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState(false);
+  const [allProjects, setAllProjects] = useState(false);
 
   const handleContactSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -272,7 +274,8 @@ export default function Home() {
                 <p>
                   Currently leading digital strategy at VonoaWeb, where I&apos;ve delivered
                   20+ projects across web design, mobile apps, e-commerce, and custom platforms.
-                  My approach combines user research, strategic thinking, and hands-on
+                  I also design and build the studio&apos;s own products, including a system for
+                  jewelry stores and one for gated communities. My approach combines user research, strategic thinking, and hands-on
                   development to deliver products that drive real business results.
                 </p>
               </div>
@@ -326,15 +329,25 @@ export default function Home() {
               Click any project to view the full case study
             </p>
             <BentoGrid>
-              {projects.map((project) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  onClick={openModal}
-                />
+              {projects.map((project, index) => (
+                <Fragment key={project.id}>
+                  <ProjectCard
+                    project={project}
+                    onClick={openModal}
+                    hidden={!allProjects && index >= FEATURED_COUNT}
+                  />
+                  {project.id === AMAZON_AFTER_ID && (
+                    <AmazonProject className="col-span-1 md:col-span-2" />
+                  )}
+                </Fragment>
               ))}
-              <AmazonProject className="col-span-1 md:col-span-2" />
             </BentoGrid>
+            <ShowMoreButton
+              expanded={allProjects}
+              onToggle={() => setAllProjects((v) => !v)}
+              more={`Show all ${projects.length + 1} projects`}
+              sectionId="work"
+            />
           </motion.div>
         </div>
       </section>

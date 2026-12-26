@@ -9,6 +9,8 @@ interface ProjectCardProps {
   project: Project;
   onClick: (project: Project) => void;
   className?: string;
+  /** Kept in the page but not displayed until the list is expanded. */
+  hidden?: boolean;
 }
 
 const sizeClasses = {
@@ -22,6 +24,7 @@ export default function ProjectCard({
   project,
   onClick,
   className = '',
+  hidden = false,
 }: ProjectCardProps) {
   const isDemo = project.isDemo;
 
@@ -36,7 +39,7 @@ export default function ProjectCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
-      className={sizeClasses[project.size]}
+      className={hidden ? 'hidden' : sizeClasses[project.size]}
     >
       <motion.div
         whileHover={isDemo ? undefined : { scale: 1.05 }}

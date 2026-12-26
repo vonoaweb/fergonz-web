@@ -1,10 +1,12 @@
 'use client';
 
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import ImageWithFallback from './ImageWithFallback';
-import { sites, Site } from '@/lib/sitesData';
+import ShowMoreButton from './ShowMoreButton';
+import { sites, Site, FEATURED_SITES } from '@/lib/sitesData';
 
-function SiteCard({ site, index }: { site: Site; index: number }) {
+function SiteCard({ site, index, hidden }: { site: Site; index: number; hidden: boolean }) {
   const Card = (site.url ? motion.a : motion.div) as typeof motion.a;
   const link = site.url
     ? { href: site.url, target: '_blank', rel: 'noopener noreferrer' }
@@ -20,7 +22,7 @@ function SiteCard({ site, index }: { site: Site; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.5, delay: (index % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className={`flex flex-col border border-gray-200 dark:border-white/10 bg-white/80 dark:bg-white/5 backdrop-blur-md rounded-lg overflow-hidden shadow-sm dark:shadow-none transition-all duration-500 ${hover}`}
+      className={`${hidden ? 'hidden' : 'flex'} flex-col border border-gray-200 dark:border-white/10 bg-white/80 dark:bg-white/5 backdrop-blur-md rounded-lg overflow-hidden shadow-sm dark:shadow-none transition-all duration-500 ${hover}`}
     >
       <div className="relative w-full aspect-[16/10] overflow-hidden bg-gray-100 dark:bg-white/5">
         <ImageWithFallback
@@ -72,6 +74,8 @@ function SiteCard({ site, index }: { site: Site; index: number }) {
 }
 
 export default function LiveSitesSection() {
+  const [expanded, setExpanded] = useState(false);
+
   return (
     <section
       id="sites"
@@ -108,9 +112,20 @@ export default function LiveSitesSection() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
             {sites.map((site, index) => (
-              <SiteCard key={site.name} site={site} index={index} />
+              <SiteCard
+                key={site.name}
+                site={site}
+                index={index}
+                hidden={!expanded && index >= FEATURED_SITES}
+              />
             ))}
           </div>
+          <ShowMoreButton
+            expanded={expanded}
+            onToggle={() => setExpanded((v) => !v)}
+            more={`Show all ${sites.length} sites`}
+            sectionId="sites"
+          />
         </motion.div>
       </div>
     </section>

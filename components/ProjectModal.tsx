@@ -288,7 +288,11 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
                           whileInView={{ opacity: 1, y: 0 }}
                           viewport={{ once: true }}
                           transition={{ duration: 0.4, delay: index * 0.1 }}
-                          className="relative w-full h-56 sm:h-64 md:h-80 lg:h-96 overflow-hidden rounded-2xl cursor-pointer group"
+                          className={`relative w-full overflow-hidden rounded-2xl cursor-pointer group ${
+                            project.screenGallery
+                              ? 'aspect-[16/10] border border-gray-200 dark:border-white/10'
+                              : 'h-56 sm:h-64 md:h-80 lg:h-96'
+                          }`}
                           onClick={() => openLightbox(img, index)}
                         >
                           <ImageWithFallback

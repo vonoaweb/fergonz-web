@@ -9,12 +9,42 @@ export interface Site {
   stack: string[];
 }
 
+/** Sites shown before the "Show all" button. */
+export const FEATURED_SITES = 6;
+
 /**
- * Live client websites designed and built through VonoaWeb, my studio.
+ * Live client websites (and one free tool) built through VonoaWeb, my studio.
  * Every entry links to a site that is online right now — screenshots are
  * captures of the real production pages.
  */
 export const sites: Site[] = [
+  {
+    name: 'Casa Hidalgo',
+    url: 'https://casahidalgo.art/en/',
+    category: 'Collectible Medals',
+    description:
+      'Bilingual site for limited-edition medals in fine metal, based on Mexican legends. One page tells the stories behind the pieces, and retailers get a separate path from collectors.',
+    image: '/images/sites/casahidalgo.webp',
+    stack: ['WordPress', 'Bilingual', 'Art Direction', 'SEO'],
+  },
+  {
+    name: 'Wabit Seguros',
+    url: 'https://wabit.com.mx/',
+    category: 'Insurance Broker',
+    description:
+      'Redesign for a Mexico City insurance broker. The old page only listed products; the new one opens with a five-step quote that asks one question at a time and ends in a conversation with an agent.',
+    image: '/images/sites/wabit.webp',
+    stack: ['WordPress', 'UX/UI', 'Quote Flow', 'SEO'],
+  },
+  {
+    name: 'PDF Editor',
+    url: 'https://vonoaweb.com/editor-pdf/',
+    category: 'Free Tool · VonoaWeb',
+    description:
+      'A free PDF editor that runs in the browser: edit text, sign, merge and reorder pages. The file never leaves the computer, and the interface says so before asking for it.',
+    image: '/images/sites/pdf-editor.webp',
+    stack: ['Product Design', 'JavaScript', 'Privacy', 'Tool'],
+  },
   {
     name: 'Taller Metro',
     url: 'https://tallermetro.com/',

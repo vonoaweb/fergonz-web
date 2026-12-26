@@ -11,6 +11,8 @@ const clients = [
   { name: 'Fortius', logo: '/images/client-fortius.png' },
   { name: 'Tuul', logo: '/images/client-tuul.png' },
   { name: 'DEV Consultores', logo: '/images/client-devconsultores.png' },
+  { name: 'Casa Hidalgo', logo: null },
+  { name: 'Wabit Seguros', logo: null },
   { name: 'KROL', logo: null },
   { name: 'LuBlend', logo: null },
   { name: 'Taller Metro', logo: null },

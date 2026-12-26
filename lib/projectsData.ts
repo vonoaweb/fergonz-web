@@ -4,6 +4,8 @@ export interface Project {
   role: string;
   image: string;
   images?: string[]; // Multiple images for gallery
+  /** Gallery made of 16:10 screens: shown whole instead of cropped to a fixed height. */
+  screenGallery?: boolean;
   link?: string;
   size: 'small' | 'medium' | 'large' | 'xlarge';
   problem: string;
@@ -13,8 +15,15 @@ export interface Project {
   tags?: string[];
 }
 
+/** Projects shown before the "Show all" button. */
+export const FEATURED_COUNT = 9;
+
+/** The Amazon card is its own component; it goes right after this project. */
+export const AMAZON_AFTER_ID = 16;
+
+// Order matters: on desktop the grid has 3 columns (small = 1, medium = 2) and
+// every row has to add up to 3. The Amazon card takes 2.
 export const projects: Project[] = [
-  // Row 1: PayPal (2 cols) + VonoaWeb design system (1 col) = 3
   {
     id: 7,
     title: 'PayPal EMEA – UI Standardization & Localization',
@@ -24,7 +33,7 @@ export const projects: Project[] = [
       '/images/paypal-project-1.webp',
       '/images/paypal-project-2.webp',
       '/images/paypal-project-3.webp',
-      '/images/paypal-project-4.webp',
+      '/images/paypal-project-4-w.webp',
     ],
     link: '#',
     size: 'medium',
@@ -51,6 +60,7 @@ export const projects: Project[] = [
       '/images/design-system/ds-07-alt-controls.webp',
       '/images/design-system/ds-08-alt-work.webp',
     ],
+    screenGallery: true,
     link: '#',
     size: 'small',
     tags: ['Design Systems', 'Figma', 'Atomic Design', 'Accessibility', 'HTML/CSS'],
@@ -61,33 +71,61 @@ export const projects: Project[] = [
     results:
       'The original has 44 documented components and the alternative has 53. The audit also led to five readability and keyboard fixes that are already live on vonoaweb.com. The alternative is a design proposal and has not replaced the current site.',
   },
-  // From here each row is 1 + 2 columns; AmazonProject closes the last one (see page.tsx)
   {
-    id: 1,
-    title: 'Insurance Transformation – Legacy to Modern UX Redesign',
-    role: 'UX/UI Designer & Product Designer',
-    image: '/images/seguros_header.jpg',
+    id: 21,
+    title: 'Cuota Clara – Accounts for Gated Communities',
+    role: 'Product Designer & Developer · VonoaWeb product',
+    image: '/images/cuota-clara/cover.webp',
     images: [
-      '/images/Seguros_wireframe_v1.jpg',
-      '/images/Seguros_wireframe_v3.jpg',
-      '/images/Seguros_wireframe_v4.jpg',
-      '/images/seguros_after.jpg',
+      '/images/cuota-clara/01-overview.webp',
+      '/images/cuota-clara/02-overdue.webp',
+      '/images/cuota-clara/03-signed-receipts.webp',
+      '/images/cuota-clara/04-folios.webp',
+      '/images/cuota-clara/05-messages.webp',
+      '/images/cuota-clara/06-phone.webp',
     ],
-    link: '#',
+    screenGallery: true,
+    link: 'https://vonoaweb.github.io/cuota-clara/',
     size: 'small',
-    tags: ['UX Research', 'Wireframing', 'Figma', 'Responsive Design'],
+    tags: ['Product Design', 'UX Research', 'Desktop App', 'Accounting'],
     problem:
-      'The legacy insurance website (K&K) suffered from outdated design, poor user experience, and low conversion rates. Users struggled with complex forms, unclear navigation, and a lack of transparency in policy information. The platform failed to meet modern user expectations and was losing potential customers to competitors.',
+      'In a gated community, a neighbor or a small office collects a monthly fee from every house and has to answer for each peso. The person doing it is rarely an accountant. The questions are always the same: who has not paid, where did the money go, and how do we know nobody altered a receipt.',
     solution:
-      'I conducted comprehensive UX research including user interviews, persona development, and competitive analysis. Redesigned the entire platform with a modern, user-centered approach focusing on clarity, transparency, and ease of use. Implemented simplified forms, clear policy information, and improved mobile responsiveness. Created a visual comparison system to showcase the transformation.',
+      'I worked from recorded meetings with the people who run the community, and turned their questions into the structure of the product. The home screen starts with six tasks in plain words, like "register a payment" or "tell those who owe". Overdue houses are listed from the oldest debt, each with its message already written. Trust is handled in the interface: every receipt gets a consecutive number nobody can choose, nothing is deleted, and a canceled document stays visible with its reason. When cash is handed over, for example to the gardener, the receipt is signed with a finger on the screen.',
     results:
-      'Dramatic improvement in user experience with increased engagement, higher conversion rates, and positive user feedback. Successfully modernized the platform while maintaining trust and credibility.',
+      'The desktop edition was delivered to a community of 105 homes, and its administrators’ feedback drives each release. The public demo uses a made-up community of 120 homes, so no resident’s data is shown.',
+  },
+  {
+    id: 20,
+    title: 'Contraste – Jewelry Store System, Priced by Weight',
+    role: 'Product Designer & Developer · VonoaWeb product',
+    image: '/images/contraste/cover.webp',
+    images: [
+      '/images/contraste/01-today.webp',
+      '/images/contraste/04-sale.webp',
+      '/images/contraste/03-metal-price.webp',
+      '/images/contraste/02-pieces.webp',
+      '/images/contraste/05-labels.webp',
+      '/images/contraste/06-workshop.webp',
+      '/images/contraste/07-legal.webp',
+      '/images/contraste/08-phone.webp',
+    ],
+    screenGallery: true,
+    link: 'https://joyeria.vonoaweb.com/',
+    size: 'medium',
+    tags: ['Product Design', 'Dashboard', 'Inventory', 'Mobile'],
+    problem:
+      'A jewelry store does not sell units, it sells grams. The price of gold moves, so a printed price tag goes out of date. Pieces leave on consignment, metal goes out to artisans and comes back lighter, and large sales trigger legal notices. Common inventory software counts pieces and leaves all of that to a notebook.',
+    solution:
+      'I designed the system around the number that moves everything: the price of a gram of fine gold. The owner types it once, sees how much the whole store goes up or down, and only then applies it. That decision shaped the rest. Labels carry the piece number, karat and weight, but no price. Selling, layaway, consignment and quotes share one screen, because at the counter they are the same gesture. The workshop screen compares the metal that left with the metal that came back and flags any loss above the agreed limit. The home screen opens with what needs attention today, such as an overdue consignment or a late repair, before any chart. On a phone, selling sits in the middle of the bottom bar.',
+    results:
+      'A working product you can open and try, with a guided tour, on desktop and mobile. It covers pieces, stock counts, labels, purchases, sales, layaway, consignment, workshop, cash close and reports. Pieces, customers and sales are sample data: it has not been rolled out in a store yet, and cloud accounts are the next step.',
   },
   {
     id: 2,
     title: 'Urrea Online – E-commerce for 10,000+ SKUs',
     role: 'Digital Platforms Administrator & UX Designer',
-    image: '/images/URREAONLINE.COM_Mesa_de_trabajo_1.webp',
+    image: '/images/urrea-online-cover.webp',
     images: [
       '/images/urr_1.webp',
       '/images/urr_2.webp',
@@ -107,150 +145,45 @@ export const projects: Project[] = [
       'Conversion rate increased from 1.2% to 3.8%. Time on site +45%, bounce rate -30%. Mobile sales increased by 120%. Order processing time reduced by 60%.',
   },
   {
-    id: 10,
-    title: 'Fortius – Corporate Website & Brand Presence',
-    role: 'Web Designer & Developer',
-    image: '/images/fortius.jpg',
+    id: 1,
+    title: 'Insurance Transformation – Legacy to Modern UX Redesign',
+    role: 'UX/UI Designer & Product Designer',
+    image: '/images/seguros_header.jpg',
     images: [
-      '/images/fortius_mok.jpg',
-      '/images/fortius.jpg',
-    ],
-    link: 'https://www.fortius.com.mx/',
-    size: 'small',
-    tags: ['WordPress', 'Web Design', 'Responsive', 'Corporate'],
-    problem:
-      'Fortius, a financial and investment company, needed a professional digital presence to establish credibility and attract high-value clients. Their existing website was outdated and did not reflect the company\'s positioning in the market.',
-    solution:
-      'Designed and developed a clean, modern corporate website on WordPress that communicates trust and professionalism. Created a responsive layout with clear value propositions, service breakdowns, and streamlined contact flows. Focused on a premium aesthetic with careful typography and whitespace.',
-    results:
-      'Delivered a polished, responsive website that strengthened Fortius\' digital brand presence and improved client acquisition through a professional online experience.',
-  },
-  {
-    id: 8,
-    title: 'Vytal – Healthcare E-commerce & Prescription Dashboard',
-    role: 'Product Designer / UI Designer',
-    image: '/images/header_vytal_healthcare.jpg',
-    images: [
-      '/images/XL - Ecom - Consumer - Orders – 1.png',
-      '/images/XL - Ecom - Consumer - Orders – 4.png',
-      '/images/XL - Ecom - Consumer - Orders – 5.png',
-      '/images/XL - Ecom - Consumer - Orders – 6.png',
-      '/images/XL - Ecom - Consumer - Orders – 7.png',
-      '/images/XL - Ecom - Consumer - Orders – 8.png',
-      '/images/XL - Ecom - Consumer - Orders.png',
-    ],
-    link: '#',
-    size: 'medium',
-    tags: ['Product Design', 'Figma', 'Healthcare', 'Dashboard'],
-    problem:
-      'Healthcare interfaces are often cluttered and confusing, especially when dealing with insurance copays versus cash payments. Patients struggled with managing prescriptions, understanding payment structures, and tracking medication deliveries — leading to anxiety and confusion in an already stressful context.',
-    solution:
-      'Designed a healthcare delivery platform that transformed prescription management into a seamless, modern e-commerce experience. Created smart order tracking with visual timelines, flexible payment flows distinguishing "Insurance Copay" from "Cash Payments," simplified Rx refill features, and a calming visual language with friendly illustrations. Tools: Figma, Adobe Suite.',
-    results:
-      'Successfully transformed prescription management from a stressful experience into an intuitive, modern journey. Users gained clear visibility into order status and payment breakdowns, improving trust in the healthcare delivery process.',
-  },
-  {
-    id: 11,
-    title: 'Eres Mi Tipo – Blood Donation App',
-    role: 'UX/UI Designer & Co-creator',
-    image: '/images/eresmitipo1.jpg',
-    images: [
-      '/images/eresmitipo1.jpg',
-      '/images/eresmitipo2.jpg',
-      '/images/voy_iteso.png',
-      '/images/unete_1.png',
+      '/images/Seguros_wireframe_v1.webp',
+      '/images/Seguros_wireframe_v3.webp',
+      '/images/Seguros_wireframe_v4.webp',
+      '/images/seguros_after.webp',
     ],
     link: '#',
     size: 'small',
-    tags: ['Mobile App', 'Social Impact', 'UX Research', 'Award Winner'],
+    tags: ['UX Research', 'Wireframing', 'Figma', 'Responsive Design'],
     problem:
-      'Mexico faces a critical blood donation shortage — fewer than 3% of donations are voluntary. There was no accessible platform connecting willing donors with blood banks in real time, making it difficult for people to find nearby donation centers or understand eligibility requirements.',
+      'The legacy insurance website (K&K) suffered from outdated design, poor user experience, and low conversion rates. Users struggled with complex forms, unclear navigation, and a lack of transparency in policy information. The platform failed to meet modern user expectations and was losing potential customers to competitors.',
     solution:
-      'Co-created "Eres Mi Tipo," a mobile app that connects blood donors with nearby blood banks in Guadalajara. Designed the complete UX/UI including donor profiles, real-time blood bank locations, donation scheduling, and educational content about blood donation. The app was developed at ITESO\'s Mobile Lab in partnership with Microsoft.',
+      'I conducted comprehensive UX research including user interviews, persona development, and competitive analysis. Redesigned the entire platform with a modern, user-centered approach focusing on clarity, transparency, and ease of use. Implemented simplified forms, clear policy information, and improved mobile responsiveness. Created a visual comparison system to showcase the transformation.',
     results:
-      'Won the COECYTJAL 2015 award for innovation. Featured in ITESO news, Tec Review, and CONACYT Press. The app raised awareness and facilitated voluntary blood donations across the Guadalajara metropolitan area.',
+      'Dramatic improvement in user experience with increased engagement, higher conversion rates, and positive user feedback. Successfully modernized the platform while maintaining trust and credibility.',
   },
   {
-    id: 9,
-    title: 'Grupo Urrea – Operations & Client Dashboards',
-    role: 'Digital Platforms Administrator',
-    image: '/images/proyecto_cliente.webp',
+    id: 16,
+    title: 'LuBlend – Gourmet Drink Mixes E-commerce',
+    role: 'Web Designer & E-commerce Developer · VonoaWeb',
+    image: '/images/sites/lublend.webp',
     images: [
-      '/images/dashboard_cliente_2.png',
-      '/images/dashboard_op.png',
-      '/images/dashboard_operaciones_.png',
-      '/images/tablet.png',
+      '/images/sites/lublend-tienda.webp',
+      '/images/sites/lublend-product.webp',
+      '/images/sites/lublend-recetas.webp',
     ],
-    link: '#',
-    size: 'medium',
-    isDemo: false,
-    tags: ['Dashboard', 'Data Visualization', 'UX Design', 'Real-time'],
-    problem:
-      'At Grupo Urrea, operations relied on isolated views and manual reports, causing delays in decision-making and limited visibility into the real status of clients, orders, and day-to-day operations. Report generation was entirely manual, consuming hours every week.',
-    solution:
-      'Designed and administered a real-time operations management system with consolidated operational and client dashboards, prioritizing critical KPIs, automated alerts, and clear workflows. Built a client portal for self-service tracking and automated reporting that replaced the manual report process.',
-    results:
-      'Digitized operations end to end, accelerated decision-making, and eliminated manual report hours each week. Cross-team coordination improved with a single unified view of operational status.',
-  },
-  {
-    id: 12,
-    title: 'Medical Practice – Doctor Website',
-    role: 'Web Designer & Developer',
-    image: '/images/dr_pagina.png',
-    images: [
-      '/images/dr_pagina.png',
-    ],
-    link: 'https://cirugiagdl.mx/',
+    link: 'https://lublend.com/',
     size: 'small',
-    tags: ['WordPress', 'Healthcare', 'SEO', 'Responsive'],
+    tags: ['WooCommerce', 'E-commerce', 'Branding', 'WordPress'],
     problem:
-      'A medical professional in Guadalajara needed a trustworthy online presence to attract patients and provide clear information about surgical services, qualifications, and appointment booking.',
+      'LuBlend sells powdered gourmet drink mixes — matcha, chai, taro, cacao, cappuccino — but the brand is about the ritual of taking a moment for yourself, not about powder. A generic storefront would have sold the commodity and lost the reason customers come back. They also needed to sell direct, without a marketplace taking a cut of every order.',
     solution:
-      'Designed and built a professional medical website on WordPress with a focus on trust signals — clean design, clear credentials display, service descriptions, patient testimonials, and an easy appointment booking flow. Optimized for local SEO to increase visibility in Guadalajara search results.',
+      'Built a WooCommerce storefront where product photography leads and the brand voice carries the page. Every mix ships in two formats — 1.3 kg tubs and boxes of twelve single-serve sachets — with the yield stated up front ("makes up to 52 drinks") so price reads as cost per cup instead of sticker price. A recipes section gives buyers a reason to return, and live chat plus WhatsApp catch pre-purchase questions before they become abandoned carts.',
     results:
-      'The website established a strong digital presence for the medical practice, driving new patient inquiries through organic search and a clear, professional online experience.',
-  },
-  {
-    id: 3,
-    title: 'Derevo – Web & Mobile UX for Multiple Clients',
-    role: 'UX/UI Designer',
-    image: '/images/1.jpg',
-    images: [
-      '/images/1.jpg',
-      '/images/pantalla_2.webp',
-      '/images/11.jpg',
-      '/images/tuul_m1.webp',
-    ],
-    link: '#',
-    size: 'medium',
-    tags: ['UX Research', 'Wireframing', 'Mobile Design', 'Prototyping'],
-    problem:
-      'As a UX/UI Designer at Derevo, I worked across a rotating portfolio of client products — content and quiz platforms (DRed), web apps (Tuul), and mobile experiences — each with different audiences, goals, and technical constraints. The challenge was delivering consistent, research-backed design quickly across very different products.',
-    solution:
-      'Owned the end-to-end UX/UI process for multiple clients: ran user research, mapped flows, produced detailed wireframes, and built high-fidelity, interactive prototypes for both web and mobile. Established reusable patterns and component thinking so each new product could move from concept to handoff faster.',
-    results:
-      'Shipped web and mobile interfaces for several clients over a two-year span, with prototypes that streamlined developer handoff and design decisions grounded in user research.',
-  },
-  {
-    id: 14,
-    title: 'DEV Consultores – Enterprise Dashboards & Web Apps',
-    role: 'UX/UI Designer',
-    image: '/images/15.webp',
-    images: [
-      '/images/afo_2.webp',
-      '/images/clo_1.webp',
-      '/images/clo_2.webp',
-      '/images/om31.webp',
-    ],
-    link: '#',
-    size: 'small',
-    tags: ['Enterprise', 'Dashboard', 'Figma', 'Web Apps'],
-    problem:
-      'DEV Consultores needed consistent, user-friendly interfaces for their enterprise consulting clients — including data dashboards, internal tools, and client-facing web applications with complex data requirements.',
-    solution:
-      'Designed intuitive enterprise dashboards and web applications focused on data clarity and ease of use. Created consistent UI component libraries, defined interaction patterns for complex data tables, and ensured responsive layouts for both desktop and tablet use cases.',
-    results:
-      'Delivered a suite of enterprise tools that improved client satisfaction and reduced support requests through clearer, more intuitive interfaces.',
+      'A complete owned sales channel with no intermediaries: catalogue, cart, checkout, customer accounts and a recipe library feeding repeat purchase, with the free-shipping threshold surfaced site-wide to lift average order value.',
   },
   {
     id: 18,
@@ -294,24 +227,147 @@ export const projects: Project[] = [
       'Live six-page site presenting 13 years of track record, 21 states of coverage and 100+ executed projects as one narrative, with a working quote pipeline that reaches both the client and the studio. Delivered alongside a brand book for the company.',
   },
   {
-    id: 16,
-    title: 'LuBlend – Gourmet Drink Mixes E-commerce',
-    role: 'Web Designer & E-commerce Developer · VonoaWeb',
-    image: '/images/sites/lublend.webp',
+    id: 10,
+    title: 'Fortius – Corporate Website & Brand Presence',
+    role: 'Web Designer & Developer',
+    image: '/images/fortius.jpg',
     images: [
-      '/images/sites/lublend-tienda.webp',
-      '/images/sites/lublend-product.webp',
-      '/images/sites/lublend-recetas.webp',
+      '/images/fortius.jpg',
     ],
-    link: 'https://lublend.com/',
+    link: 'https://www.fortius.com.mx/',
     size: 'small',
-    tags: ['WooCommerce', 'E-commerce', 'Branding', 'WordPress'],
+    tags: ['WordPress', 'Web Design', 'Responsive', 'Corporate'],
     problem:
-      'LuBlend sells powdered gourmet drink mixes — matcha, chai, taro, cacao, cappuccino — but the brand is about the ritual of taking a moment for yourself, not about powder. A generic storefront would have sold the commodity and lost the reason customers come back. They also needed to sell direct, without a marketplace taking a cut of every order.',
+      'Fortius, a financial and investment company, needed a professional digital presence to establish credibility and attract high-value clients. Their existing website was outdated and did not reflect the company\'s positioning in the market.',
     solution:
-      'Built a WooCommerce storefront where product photography leads and the brand voice carries the page. Every mix ships in two formats — 1.3 kg tubs and boxes of twelve single-serve sachets — with the yield stated up front ("makes up to 52 drinks") so price reads as cost per cup instead of sticker price. A recipes section gives buyers a reason to return, and live chat plus WhatsApp catch pre-purchase questions before they become abandoned carts.',
+      'Designed and developed a clean, modern corporate website on WordPress that communicates trust and professionalism. Created a responsive layout with clear value propositions, service breakdowns, and streamlined contact flows. Focused on a premium aesthetic with careful typography and whitespace.',
     results:
-      'A complete owned sales channel with no intermediaries: catalogue, cart, checkout, customer accounts and a recipe library feeding repeat purchase, with the free-shipping threshold surfaced site-wide to lift average order value.',
+      'Delivered a polished, responsive website that strengthened Fortius\' digital brand presence and improved client acquisition through a professional online experience.',
+  },
+  {
+    id: 8,
+    title: 'Vytal – Healthcare E-commerce & Prescription Dashboard',
+    role: 'Product Designer / UI Designer',
+    image: '/images/header_vytal_healthcare.jpg',
+    images: [
+      '/images/XL - Ecom - Consumer - Orders – 1-w.webp',
+      '/images/XL - Ecom - Consumer - Orders – 4.webp',
+      '/images/XL - Ecom - Consumer - Orders – 5.webp',
+      '/images/XL - Ecom - Consumer - Orders – 6.webp',
+      '/images/XL - Ecom - Consumer - Orders – 7.webp',
+      '/images/XL - Ecom - Consumer - Orders – 8.webp',
+      '/images/XL - Ecom - Consumer - Orders.webp',
+    ],
+    link: '#',
+    size: 'medium',
+    tags: ['Product Design', 'Figma', 'Healthcare', 'Dashboard'],
+    problem:
+      'Healthcare interfaces are often cluttered and confusing, especially when dealing with insurance copays versus cash payments. Patients struggled with managing prescriptions, understanding payment structures, and tracking medication deliveries — leading to anxiety and confusion in an already stressful context.',
+    solution:
+      'Designed a healthcare delivery platform that transformed prescription management into a seamless, modern e-commerce experience. Created smart order tracking with visual timelines, flexible payment flows distinguishing "Insurance Copay" from "Cash Payments," simplified Rx refill features, and a calming visual language with friendly illustrations. Tools: Figma, Adobe Suite.',
+    results:
+      'Successfully transformed prescription management from a stressful experience into an intuitive, modern journey. Users gained clear visibility into order status and payment breakdowns, improving trust in the healthcare delivery process.',
+  },
+  {
+    id: 9,
+    title: 'Grupo Urrea – Operations & Client Dashboards',
+    role: 'Digital Platforms Administrator',
+    image: '/images/proyecto_cliente.webp',
+    images: [
+      '/images/dashboard_cliente_2.webp',
+      '/images/dashboard_op.webp',
+      '/images/dashboard_operaciones_.webp',
+      '/images/tablet.webp',
+    ],
+    link: '#',
+    size: 'medium',
+    isDemo: false,
+    tags: ['Dashboard', 'Data Visualization', 'UX Design', 'Real-time'],
+    problem:
+      'At Grupo Urrea, operations relied on isolated views and manual reports, causing delays in decision-making and limited visibility into the real status of clients, orders, and day-to-day operations. Report generation was entirely manual, consuming hours every week.',
+    solution:
+      'Designed and administered a real-time operations management system with consolidated operational and client dashboards, prioritizing critical KPIs, automated alerts, and clear workflows. Built a client portal for self-service tracking and automated reporting that replaced the manual report process.',
+    results:
+      'Digitized operations end to end, accelerated decision-making, and eliminated manual report hours each week. Cross-team coordination improved with a single unified view of operational status.',
+  },
+  {
+    id: 11,
+    title: 'Eres Mi Tipo – Blood Donation App',
+    role: 'UX/UI Designer & Co-creator',
+    image: '/images/eresmitipo2.jpg',
+    images: [
+      '/images/eresmitipo1.jpg',
+      '/images/eresmitipo2.jpg',
+    ],
+    link: '#',
+    size: 'small',
+    tags: ['Mobile App', 'Social Impact', 'UX Research', 'Award Winner'],
+    problem:
+      'Mexico faces a critical blood donation shortage — fewer than 3% of donations are voluntary. There was no accessible platform connecting willing donors with blood banks in real time, making it difficult for people to find nearby donation centers or understand eligibility requirements.',
+    solution:
+      'Co-created "Eres Mi Tipo," a mobile app that connects blood donors with nearby blood banks in Guadalajara. Designed the complete UX/UI including donor profiles, real-time blood bank locations, donation scheduling, and educational content about blood donation. The app was developed at ITESO\'s Mobile Lab in partnership with Microsoft.',
+    results:
+      'Won the COECYTJAL 2015 award for innovation. Featured in ITESO news, Tec Review, and CONACYT Press. The app raised awareness and facilitated voluntary blood donations across the Guadalajara metropolitan area.',
+  },
+  {
+    id: 12,
+    title: 'Medical Practice – Doctor Website',
+    role: 'Web Designer & Developer',
+    image: '/images/dr_pagina.png',
+    images: [
+      '/images/dr_pagina.png',
+    ],
+    link: 'https://cirugiagdl.mx/',
+    size: 'small',
+    tags: ['WordPress', 'Healthcare', 'SEO', 'Responsive'],
+    problem:
+      'A medical professional in Guadalajara needed a trustworthy online presence to attract patients and provide clear information about surgical services, qualifications, and appointment booking.',
+    solution:
+      'Designed and built a professional medical website on WordPress with a focus on trust signals — clean design, clear credentials display, service descriptions, patient testimonials, and an easy appointment booking flow. Optimized for local SEO to increase visibility in Guadalajara search results.',
+    results:
+      'The website established a strong digital presence for the medical practice, driving new patient inquiries through organic search and a clear, professional online experience.',
+  },
+  {
+    id: 3,
+    title: 'Derevo – Web & Mobile UX for Multiple Clients',
+    role: 'UX/UI Designer',
+    image: '/images/1.jpg',
+    images: [
+      '/images/1.jpg',
+      '/images/pantalla_2.webp',
+      '/images/11.jpg',
+      '/images/tuul_m1-w.webp',
+    ],
+    link: '#',
+    size: 'medium',
+    tags: ['UX Research', 'Wireframing', 'Mobile Design', 'Prototyping'],
+    problem:
+      'As a UX/UI Designer at Derevo, I worked across a rotating portfolio of client products — content and quiz platforms (DRed), web apps (Tuul), and mobile experiences — each with different audiences, goals, and technical constraints. The challenge was delivering consistent, research-backed design quickly across very different products.',
+    solution:
+      'Owned the end-to-end UX/UI process for multiple clients: ran user research, mapped flows, produced detailed wireframes, and built high-fidelity, interactive prototypes for both web and mobile. Established reusable patterns and component thinking so each new product could move from concept to handoff faster.',
+    results:
+      'Shipped web and mobile interfaces for several clients over a two-year span, with prototypes that streamlined developer handoff and design decisions grounded in user research.',
+  },
+  {
+    id: 14,
+    title: 'DEV Consultores – Enterprise Dashboards & Web Apps',
+    role: 'UX/UI Designer',
+    image: '/images/15.webp',
+    images: [
+      '/images/afo_2.webp',
+      '/images/clo_1.webp',
+      '/images/clo_2.webp',
+      '/images/om31.webp',
+    ],
+    link: '#',
+    size: 'small',
+    tags: ['Enterprise', 'Dashboard', 'Figma', 'Web Apps'],
+    problem:
+      'DEV Consultores needed consistent, user-friendly interfaces for their enterprise consulting clients — including data dashboards, internal tools, and client-facing web applications with complex data requirements.',
+    solution:
+      'Designed intuitive enterprise dashboards and web applications focused on data clarity and ease of use. Created consistent UI component libraries, defined interaction patterns for complex data tables, and ensured responsive layouts for both desktop and tablet use cases.',
+    results:
+      'Delivered a suite of enterprise tools that improved client satisfaction and reduced support requests through clearer, more intuitive interfaces.',
   },
   {
     id: 17,
@@ -340,7 +396,7 @@ export const projects: Project[] = [
     image: '/images/10.jpg',
     images: [
       '/images/10.jpg',
-      '/images/4.jpg',
+      '/images/4.webp',
     ],
     link: '#',
     size: 'small',

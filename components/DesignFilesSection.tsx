@@ -3,16 +3,22 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import ImageWithFallback from './ImageWithFallback';
+import ShowMoreButton from './ShowMoreButton';
 import { designFiles, DesignFile } from '@/lib/designFilesData';
+
+/** Files, and artboards per file, shown before their "Show" buttons. */
+const FEATURED_FILES = 2;
+const FEATURED_FRAMES = 3;
 
 function embedUrlFor(file: DesignFile) {
   return `https://embed.figma.com/design/${file.fileKey}/file?node-id=0-1&embed-host=share`;
 }
 
-function FileBlock({ file, index }: { file: DesignFile; index: number }) {
+function FileBlock({ file, index, hidden }: { file: DesignFile; index: number; hidden: boolean }) {
   // The embed is opt-in per file: the page never ships an iframe that would sit
   // empty for anyone the file isn't shared with.
   const [showEmbed, setShowEmbed] = useState(false);
+  const [allFrames, setAllFrames] = useState(false);
   const number = String(index + 1).padStart(2, '0');
 
   return (
@@ -21,7 +27,7 @@ function FileBlock({ file, index }: { file: DesignFile; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="border-t border-gray-200 dark:border-white/10 pt-10 md:pt-14"
+      className={`${hidden ? 'hidden' : ''} border-t border-gray-200 dark:border-white/10 pt-10 md:pt-14`}
     >
       <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5 mb-7">
         <div className="min-w-0">
@@ -113,7 +119,7 @@ function FileBlock({ file, index }: { file: DesignFile; index: number }) {
         {file.frames.map((frame, i) => (
           <figure
             key={frame.image}
-            className="group border border-gray-200 dark:border-white/10 bg-white/80 dark:bg-white/5 backdrop-blur-md rounded-lg overflow-hidden transition-all duration-500 hover:border-cyan-500/50 dark:hover:border-cyan-400/50 hover:shadow-[0_0_30px_rgba(6,182,212,0.18)]"
+            className={`${!allFrames && i >= FEATURED_FRAMES ? 'hidden' : ''} group border border-gray-200 dark:border-white/10 bg-white/80 dark:bg-white/5 backdrop-blur-md rounded-lg overflow-hidden transition-all duration-500 hover:border-cyan-500/50 dark:hover:border-cyan-400/50 hover:shadow-[0_0_30px_rgba(6,182,212,0.18)]`}
           >
             <div
               className="relative w-full overflow-hidden"
@@ -147,11 +153,21 @@ function FileBlock({ file, index }: { file: DesignFile; index: number }) {
           </figure>
         ))}
       </div>
+
+      {file.frames.length > FEATURED_FRAMES && (
+        <ShowMoreButton
+          expanded={allFrames}
+          onToggle={() => setAllFrames((v) => !v)}
+          more={`Show all ${file.frames.length} artboards`}
+          className="mt-6 md:mt-8"
+        />
+      )}
     </motion.article>
   );
 }
 
 export default function DesignFilesSection() {
+  const [expanded, setExpanded] = useState(false);
   const frameCount = designFiles.reduce((n, f) => n + f.frames.length, 0);
 
   return (
@@ -181,9 +197,21 @@ export default function DesignFilesSection() {
 
           <div className="space-y-16 md:space-y-24">
             {designFiles.map((file, index) => (
-              <FileBlock key={file.fileKey} file={file} index={index} />
+              <FileBlock
+                key={file.fileKey}
+                file={file}
+                index={index}
+                hidden={!expanded && index >= FEATURED_FILES}
+              />
             ))}
           </div>
+          <ShowMoreButton
+            expanded={expanded}
+            onToggle={() => setExpanded((v) => !v)}
+            more={`Show ${designFiles.length - FEATURED_FILES} more files`}
+            sectionId="design-files"
+            className="mt-14 md:mt-20"
+          />
         </motion.div>
       </div>
     </section>
