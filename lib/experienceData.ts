@@ -9,16 +9,22 @@ export interface Experience {
 export const experienceData: Experience[] = [
   {
     company: 'VonoaWeb',
-    role: 'Founder & Lead Designer/Developer',
-    period: '2023 – Present',
-    description: 'Leading digital strategy and delivering 20+ projects across web design, mobile apps, e-commerce, and custom platforms.',
+    role: 'Co-Founder · UX/UI & Web Lead',
+    period: 'Jun 2024 – Present',
+    description: 'Leading digital strategy and delivering 20+ projects across web design, mobile apps, e-commerce, and custom platforms, plus the studio\'s own software products.',
     current: true,
   },
   {
+    company: 'HCLTech',
+    role: 'Senior UX Designer · PayPal account',
+    period: 'Sep 2023 – May 2024',
+    description: 'Kept PayPal\'s visual design consistent across its localized EMEA sites (UK, France, Spain), within the global design system and regional legal requirements.',
+  },
+  {
     company: 'KenisIT',
-    role: 'Senior User Interface Designer',
+    role: 'UI Design Director',
     period: 'Mar 2021 – Sep 2023',
-    description: 'Led UI design for PayPal EMEA localization, insurance platform redesign, and healthcare e-commerce dashboards.',
+    description: 'Directed UI design for healthcare and medication-access platforms built for US clients, including Vytal Care\'s prescription dashboard.',
   },
   {
     company: 'Grupo Urrea',
@@ -34,9 +40,9 @@ export const experienceData: Experience[] = [
   },
   {
     company: '121 Corp',
-    role: 'Digital Designer',
+    role: 'Digital Designer · Amazon account',
     period: 'Apr 2018 – Aug 2018',
-    description: 'Created digital assets, marketing materials, and web interfaces for corporate clients.',
+    description: 'Designed promotional assets for Amazon\'s Magazine category during Prime Day and Black Friday campaigns.',
   },
   {
     company: 'DEV Consultores',
@@ -45,21 +51,15 @@ export const experienceData: Experience[] = [
     description: 'Designed dashboards, web applications, and user flows for enterprise consulting projects.',
   },
   {
-    company: 'Gusanito',
+    company: 'Panther ONE',
     role: 'UX/UI Designer',
-    period: 'Aug 2016 – Dec 2017',
-    description: 'Redesigned the user experience for one of Latin America\'s most popular greeting card platforms.',
-  },
-  {
-    company: 'Panther',
-    role: 'UX/UI Designer',
-    period: 'Aug 2015 – Jul 2016',
-    description: 'Created user interfaces and interactive prototypes for web and mobile products.',
+    period: 'Aug 2015 – Aug 2016',
+    description: 'Owned UX/UI for veterinary clinic software: wireframes, application layouts and iconography.',
   },
   {
     company: 'Mobile Lab ITESO / Microsoft',
-    role: 'UX/UI Designer',
-    period: 'Jan 2015 – Sep 2015',
+    role: 'UX/UI Design Intern',
+    period: 'Jan 2015 – Aug 2015',
     description: 'Designed mobile apps in partnership with Microsoft. Won COECYTJAL 2015 award for "Eres Mi Tipo" blood donation app.',
   },
 ];
