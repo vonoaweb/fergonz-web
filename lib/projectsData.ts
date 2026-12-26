@@ -14,7 +14,7 @@ export interface Project {
 }
 
 export const projects: Project[] = [
-  // Row 1: PayPal (2 cols) + Insurance (1 col) = 3
+  // Row 1: PayPal (2 cols) + VonoaWeb design system (1 col) = 3
   {
     id: 7,
     title: 'PayPal EMEA – UI Standardization & Localization',
@@ -37,6 +37,32 @@ export const projects: Project[] = [
       'Successfully launched fully localized landing pages maintaining 100% visual consistency with the US global brand while meeting all local legal and commercial requirements across UK, France, Spain, and Mexico.',
   },
   {
+    id: 19,
+    title: 'VonoaWeb – Design System in Figma and Code',
+    role: 'Product Designer & Design Systems',
+    image: '/images/design-system/ds-01-home.webp',
+    images: [
+      '/images/design-system/ds-02-foundations.webp',
+      '/images/design-system/ds-03-controls.webp',
+      '/images/design-system/ds-04-molecules.webp',
+      '/images/design-system/ds-05-quote.webp',
+      '/images/design-system/ds-01-home.webp',
+      '/images/design-system/ds-06-alt-home.webp',
+      '/images/design-system/ds-07-alt-controls.webp',
+      '/images/design-system/ds-08-alt-work.webp',
+    ],
+    link: '#',
+    size: 'small',
+    tags: ['Design Systems', 'Figma', 'Atomic Design', 'Accessibility', 'HTML/CSS'],
+    problem:
+      'My studio site grew one section at a time. An audit found seven nearly identical dark blues doing the same job, labels set at 9 to 11 px, form borders too faint to see and sliders that showed no focus when used from a keyboard. Each new page meant deciding the same things again.',
+    solution:
+      'I organized the site with atomic design: tokens, atoms, molecules, organisms, templates and pages. Components are built from named values, so changing a color in one place changes every piece that uses it. In Figma, a button is a single component with 45 variants (type, size and state), including keyboard focus, loading and disabled. The same pieces exist in HTML and CSS under matching names, and each has a note on when to use it and what to avoid. I then designed an alternative look for the same product, with its own type, color and layout, and kept both side by side in one Figma file.',
+    results:
+      'The original has 44 documented components and the alternative has 53. The audit also led to five readability and keyboard fixes that are already live on vonoaweb.com. The alternative is a design proposal and has not replaced the current site.',
+  },
+  // From here each row is 1 + 2 columns; AmazonProject closes the last one (see page.tsx)
+  {
     id: 1,
     title: 'Insurance Transformation – Legacy to Modern UX Redesign',
     role: 'UX/UI Designer & Product Designer',
@@ -57,7 +83,6 @@ export const projects: Project[] = [
     results:
       'Dramatic improvement in user experience with increased engagement, higher conversion rates, and positive user feedback. Successfully modernized the platform while maintaining trust and credibility.',
   },
-  // Row 2: Urrea (2 cols) + Fortius (1 col) = 3
   {
     id: 2,
     title: 'Urrea Online – E-commerce for 10,000+ SKUs',
@@ -100,7 +125,6 @@ export const projects: Project[] = [
     results:
       'Delivered a polished, responsive website that strengthened Fortius\' digital brand presence and improved client acquisition through a professional online experience.',
   },
-  // Row 3: Vytal (2 cols) + Eres Mi Tipo (1 col) = 3
   {
     id: 8,
     title: 'Vytal – Healthcare E-commerce & Prescription Dashboard',
@@ -146,7 +170,6 @@ export const projects: Project[] = [
     results:
       'Won the COECYTJAL 2015 award for innovation. Featured in ITESO news, Tec Review, and CONACYT Press. The app raised awareness and facilitated voluntary blood donations across the Guadalajara metropolitan area.',
   },
-  // Row 4: Operations (2 cols) + Medical (1 col) = 3
   {
     id: 9,
     title: 'Grupo Urrea – Operations & Client Dashboards',
@@ -187,7 +210,6 @@ export const projects: Project[] = [
     results:
       'The website established a strong digital presence for the medical practice, driving new patient inquiries through organic search and a clear, professional online experience.',
   },
-  // Row 5: Derevo (2 cols) + DEV Consultores (1 col) = 3
   {
     id: 3,
     title: 'Derevo – Web & Mobile UX for Multiple Clients',
@@ -230,7 +252,6 @@ export const projects: Project[] = [
     results:
       'Delivered a suite of enterprise tools that improved client satisfaction and reduced support requests through clearer, more intuitive interfaces.',
   },
-  // Row 6: Kampo (2) + KROL (1) = 3 — VonoaWeb studio work
   {
     id: 18,
     title: 'Kampo – WhatsApp-Native Ordering & Payments',
@@ -312,7 +333,6 @@ export const projects: Project[] = [
     results:
       'Six product presentations selling nationwide with the credibility layer built straight into the navigation: purity certificate, dosing, clinical notes and references are all one click from the storefront.',
   },
-  // Row 7: LuBlend (1) + Azul (1) + Gusanito (1) = 3, then AmazonProject (2 cols from page.tsx)
   {
     id: 4,
     title: 'Gusanito – Greeting Card Platform Redesign',

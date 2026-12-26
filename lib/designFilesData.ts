@@ -34,6 +34,58 @@ export interface DesignFile {
 
 export const designFiles: DesignFile[] = [
   {
+    fileKey: 'VblVGnSOxC0g1nZFsosjsa',
+    name: 'VonoaWeb — Design System',
+    role: 'Product Designer & Design Systems',
+    url: 'https://www.figma.com/design/VblVGnSOxC0g1nZFsosjsa',
+    meta: 'Two visual directions · Variables, styles & variants · Figma',
+    what:
+      'The interface of my studio site as a system: foundations, atoms, molecules, organisms, templates and finished pages, for desktop and mobile. The file holds the original dark design and an alternative direction built for the same product.',
+    why:
+      'A designer opening this file should be able to change a button without drawing one. Type, size and state are chosen in the Figma panel. Focus, loading and disabled are variants from the start, because those are the states that usually get improvised in development. Text, border and state colors are named after their job, not their shade, so “control border” still makes sense when the color changes.',
+    system: [
+      { label: 'Structure', value: 'Atomic design, 5 levels' },
+      { label: 'Original', value: 'Sora + DM Sans, dark ground' },
+      { label: 'Alternative', value: 'Outfit + Anton, solid color' },
+      { label: 'Button states', value: 'Default · Hover · Focus · Loading · Disabled' },
+      { label: 'Smallest text', value: '12 px original · 16 px alternative' },
+      { label: 'In code', value: 'HTML + CSS, matching names' },
+    ],
+    frameBg: '#070F21',
+    frames: [
+      {
+        image: '/images/figma/vonoa-ds-foundations.webp',
+        title: 'Foundations',
+        caption: 'Every color is a variable with the same name it has in the code.',
+      },
+      {
+        image: '/images/figma/vonoa-ds-button.webp',
+        title: 'Button · 45 variants',
+        caption: 'Three types, three sizes and five states in one component.',
+      },
+      {
+        image: '/images/figma/vonoa-ds-icon-button.webp',
+        title: 'Icon button · 30 variants',
+        caption: 'Used to send and close in the chat, and for the mobile menu.',
+      },
+      {
+        image: '/images/figma/vonoa-ds-quote.webp',
+        title: 'Quote builder',
+        caption: 'An organism assembled from option rows, switches and a button.',
+      },
+      {
+        image: '/images/figma/vonoa-ds-alt-button.webp',
+        title: 'Alternative · Button',
+        caption: 'The same component on navy, white and mint, each with its own contrast.',
+      },
+      {
+        image: '/images/figma/vonoa-ds-showcase-button.webp',
+        title: 'Alternative · Showcase button',
+        caption: 'Square corners for the pages where the work takes the lead.',
+      },
+    ],
+  },
+  {
     fileKey: 'k2jIfUHnn3Ajt3yY6OPFHO',
     name: 'Vonoa Web — August 2026 Feed',
     role: 'Art Direction & Layout System',
